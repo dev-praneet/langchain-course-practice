@@ -1,0 +1,12 @@
+{
+  "name": "Python 3",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/langchain-course-practice",
+
+  "forwardPorts": [6333, 6334],
+
+  "postCreateCommand": "pip install --user uv && uv sync",
+
+  "shutdownAction": "stopCompose"
+}
