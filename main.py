@@ -1,34 +1,57 @@
+from dotenv import load_dotenv
 
 from langchain.messages import HumanMessage
-from langgraph.graph import MessagesState, StateGraph, END
+from langgraph.graph import StateGraph, MessagesState, END
 
-from nodes import run_agent_reasoning, tool_node
+from chains import generate_chain, reflect_chain
 
-AGENT_REASON = "agent_reason"
-ACT = "act"
-LAST = -1
+load_dotenv()
 
-def should_continue(state: MessagesState) -> str:
-    if not state["messages"][LAST].tool_calls:
+GENERATE = "generate"
+REFLECT = "reflect"
+
+def generation_node(state: MessagesState):
+    return {
+        "messages": [generate_chain.invoke({"messages": state["messages"]})]
+    }
+
+def reflection_node(state: MessagesState):
+    res = reflect_chain.invoke({"messages": state["messages"]})
+    return {
+        "messages": [HumanMessage(content=res.content)]
+    }
+
+def should_continue(state: MessagesState):
+    if len(state["messages"]) > 6:
         return END
-    return ACT
+    return REFLECT
 
-flow = StateGraph(MessagesState)
-flow.add_node(AGENT_REASON, run_agent_reasoning)
-flow.set_entry_point(AGENT_REASON)
-flow.add_node(ACT, tool_node)
-flow.add_conditional_edges(AGENT_REASON, should_continue, {
-    ACT: ACT,
-    END: END
-})
-flow.add_edge(ACT, AGENT_REASON)
-app = flow.compile()
-app.get_graph().draw_mermaid_png(output_file_path="flow.png")
+builder = StateGraph(MessagesState)
+builder.add_node(GENERATE, generation_node)
+builder.set_entry_point(GENERATE)
+builder.add_node(REFLECT, reflection_node)
+builder.add_conditional_edges(GENERATE, should_continue)
+builder.add_edge(REFLECT, GENERATE)
+graph = builder.compile()
+graph.get_graph().draw_mermaid_png(output_file_path="flow.png")
 
 if __name__ == "__main__":
-    print("Hello ReAct LangGraph with function calling")
-    res = app.invoke({"messages": [HumanMessage(content="What is the temperature in Tokyo? List it and then triple it.")]})
-    print(res["messages"][LAST].content)
+    print("Hello LangGraph!")
 
-    # Result:
-    # [{'type': 'text', 'text': 'Tokyo is **18.2°C**. Tripled: **54.6°C**. (Source reports the temperature at 12:00.)', 'annotations': [], 'id': 'msg_0eb1eb7e6d84fe36006b2d6f3ed73c87d0a6ba83351b642420', 'phase': 'final_answer'}]
+    inputs = {
+        "messages": [
+            HumanMessage(
+                content="""
+                        Make this tweet better:
+                                    @LangChainAI
+            — newly Tool Calling feature is seriously underrated.
+
+            After a long wait, it's  here- making the implementation of agents across different models with function calling - super easy.
+
+            Made a video covering their newest blog post"""
+            )
+        ]
+    }
+
+    response = graph.invoke(inputs)
+    print(response)
