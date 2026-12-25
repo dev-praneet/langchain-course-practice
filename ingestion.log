@@ -1,0 +1,257 @@
+============================================================
+🚀 DOCUMENTATION INGESTION PIPELINE
+============================================================
+
+ℹ️  llms.text: Reading the documentation index from https://docs.langchain.com/llms.txt
+✅ llms.txt: Found 196 documentation pages
+
+============================================================
+🚀 DOCUMENT EXTRACTION PHASE
+============================================================
+
+ℹ️  🔄 TavilyExtract: Processing batch 1 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 2 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 3 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 4 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 5 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 6 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 7 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 8 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 9 with 20 URLs
+ℹ️  🔄 TavilyExtract: Processing batch 10 with 16 URLs
+✅ TavilyExtract: Completed batch 10 - 16 pages
+✅ TavilyExtract: Completed batch 6 - 20 pages
+✅ TavilyExtract: Completed batch 3 - 20 pages
+✅ TavilyExtract: Completed batch 8 - 20 pages
+✅ TavilyExtract: Completed batch 2 - 20 pages
+✅ TavilyExtract: Completed batch 4 - 20 pages
+✅ TavilyExtract: Completed batch 7 - 20 pages
+✅ TavilyExtract: Completed batch 9 - 20 pages
+✅ TavilyExtract: Completed batch 1 - 20 pages
+✅ TavilyExtract: Completed batch 5 - 20 pages
+ℹ️  appending docs: batch - 1   page - 1
+ℹ️  appending docs: batch - 1   page - 2
+ℹ️  appending docs: batch - 1   page - 3
+ℹ️  appending docs: batch - 1   page - 4
+ℹ️  appending docs: batch - 1   page - 5
+ℹ️  appending docs: batch - 1   page - 6
+ℹ️  appending docs: batch - 1   page - 7
+ℹ️  appending docs: batch - 1   page - 8
+ℹ️  appending docs: batch - 1   page - 9
+ℹ️  appending docs: batch - 1   page - 10
+ℹ️  appending docs: batch - 1   page - 11
+ℹ️  appending docs: batch - 1   page - 12
+ℹ️  appending docs: batch - 1   page - 13
+ℹ️  appending docs: batch - 1   page - 14
+ℹ️  appending docs: batch - 1   page - 15
+ℹ️  appending docs: batch - 1   page - 16
+ℹ️  appending docs: batch - 1   page - 17
+ℹ️  appending docs: batch - 1   page - 18
+ℹ️  appending docs: batch - 1   page - 19
+ℹ️  appending docs: batch - 1   page - 20
+ℹ️  appending docs: batch - 2   page - 1
+ℹ️  appending docs: batch - 2   page - 2
+ℹ️  appending docs: batch - 2   page - 3
+ℹ️  appending docs: batch - 2   page - 4
+ℹ️  appending docs: batch - 2   page - 5
+ℹ️  appending docs: batch - 2   page - 6
+ℹ️  appending docs: batch - 2   page - 7
+ℹ️  appending docs: batch - 2   page - 8
+ℹ️  appending docs: batch - 2   page - 9
+ℹ️  appending docs: batch - 2   page - 10
+ℹ️  appending docs: batch - 2   page - 11
+ℹ️  appending docs: batch - 2   page - 12
+ℹ️  appending docs: batch - 2   page - 13
+ℹ️  appending docs: batch - 2   page - 14
+ℹ️  appending docs: batch - 2   page - 15
+ℹ️  appending docs: batch - 2   page - 16
+ℹ️  appending docs: batch - 2   page - 17
+ℹ️  appending docs: batch - 2   page - 18
+ℹ️  appending docs: batch - 2   page - 19
+ℹ️  appending docs: batch - 2   page - 20
+ℹ️  appending docs: batch - 3   page - 1
+ℹ️  appending docs: batch - 3   page - 2
+ℹ️  appending docs: batch - 3   page - 3
+ℹ️  appending docs: batch - 3   page - 4
+ℹ️  appending docs: batch - 3   page - 5
+ℹ️  appending docs: batch - 3   page - 6
+ℹ️  appending docs: batch - 3   page - 7
+ℹ️  appending docs: batch - 3   page - 8
+ℹ️  appending docs: batch - 3   page - 9
+ℹ️  appending docs: batch - 3   page - 10
+ℹ️  appending docs: batch - 3   page - 11
+ℹ️  appending docs: batch - 3   page - 12
+ℹ️  appending docs: batch - 3   page - 13
+ℹ️  appending docs: batch - 3   page - 14
+ℹ️  appending docs: batch - 3   page - 15
+ℹ️  appending docs: batch - 3   page - 16
+ℹ️  appending docs: batch - 3   page - 17
+ℹ️  appending docs: batch - 3   page - 18
+ℹ️  appending docs: batch - 3   page - 19
+ℹ️  appending docs: batch - 3   page - 20
+ℹ️  appending docs: batch - 4   page - 1
+ℹ️  appending docs: batch - 4   page - 2
+ℹ️  appending docs: batch - 4   page - 3
+ℹ️  appending docs: batch - 4   page - 4
+ℹ️  appending docs: batch - 4   page - 5
+ℹ️  appending docs: batch - 4   page - 6
+ℹ️  appending docs: batch - 4   page - 7
+ℹ️  appending docs: batch - 4   page - 8
+ℹ️  appending docs: batch - 4   page - 9
+ℹ️  appending docs: batch - 4   page - 10
+ℹ️  appending docs: batch - 4   page - 11
+ℹ️  appending docs: batch - 4   page - 12
+ℹ️  appending docs: batch - 4   page - 13
+ℹ️  appending docs: batch - 4   page - 14
+ℹ️  appending docs: batch - 4   page - 15
+ℹ️  appending docs: batch - 4   page - 16
+ℹ️  appending docs: batch - 4   page - 17
+ℹ️  appending docs: batch - 4   page - 18
+ℹ️  appending docs: batch - 4   page - 19
+ℹ️  appending docs: batch - 4   page - 20
+ℹ️  appending docs: batch - 5   page - 1
+ℹ️  appending docs: batch - 5   page - 2
+ℹ️  appending docs: batch - 5   page - 3
+ℹ️  appending docs: batch - 5   page - 4
+ℹ️  appending docs: batch - 5   page - 5
+ℹ️  appending docs: batch - 5   page - 6
+ℹ️  appending docs: batch - 5   page - 7
+ℹ️  appending docs: batch - 5   page - 8
+ℹ️  appending docs: batch - 5   page - 9
+ℹ️  appending docs: batch - 5   page - 10
+ℹ️  appending docs: batch - 5   page - 11
+ℹ️  appending docs: batch - 5   page - 12
+ℹ️  appending docs: batch - 5   page - 13
+ℹ️  appending docs: batch - 5   page - 14
+ℹ️  appending docs: batch - 5   page - 15
+ℹ️  appending docs: batch - 5   page - 16
+ℹ️  appending docs: batch - 5   page - 17
+ℹ️  appending docs: batch - 5   page - 18
+ℹ️  appending docs: batch - 5   page - 19
+ℹ️  appending docs: batch - 5   page - 20
+ℹ️  appending docs: batch - 6   page - 1
+ℹ️  appending docs: batch - 6   page - 2
+ℹ️  appending docs: batch - 6   page - 3
+ℹ️  appending docs: batch - 6   page - 4
+ℹ️  appending docs: batch - 6   page - 5
+ℹ️  appending docs: batch - 6   page - 6
+ℹ️  appending docs: batch - 6   page - 7
+ℹ️  appending docs: batch - 6   page - 8
+ℹ️  appending docs: batch - 6   page - 9
+ℹ️  appending docs: batch - 6   page - 10
+ℹ️  appending docs: batch - 6   page - 11
+ℹ️  appending docs: batch - 6   page - 12
+ℹ️  appending docs: batch - 6   page - 13
+ℹ️  appending docs: batch - 6   page - 14
+ℹ️  appending docs: batch - 6   page - 15
+ℹ️  appending docs: batch - 6   page - 16
+ℹ️  appending docs: batch - 6   page - 17
+ℹ️  appending docs: batch - 6   page - 18
+ℹ️  appending docs: batch - 6   page - 19
+ℹ️  appending docs: batch - 6   page - 20
+ℹ️  appending docs: batch - 7   page - 1
+ℹ️  appending docs: batch - 7   page - 2
+ℹ️  appending docs: batch - 7   page - 3
+ℹ️  appending docs: batch - 7   page - 4
+ℹ️  appending docs: batch - 7   page - 5
+ℹ️  appending docs: batch - 7   page - 6
+ℹ️  appending docs: batch - 7   page - 7
+ℹ️  appending docs: batch - 7   page - 8
+ℹ️  appending docs: batch - 7   page - 9
+ℹ️  appending docs: batch - 7   page - 10
+ℹ️  appending docs: batch - 7   page - 11
+ℹ️  appending docs: batch - 7   page - 12
+ℹ️  appending docs: batch - 7   page - 13
+ℹ️  appending docs: batch - 7   page - 14
+ℹ️  appending docs: batch - 7   page - 15
+ℹ️  appending docs: batch - 7   page - 16
+ℹ️  appending docs: batch - 7   page - 17
+ℹ️  appending docs: batch - 7   page - 18
+ℹ️  appending docs: batch - 7   page - 19
+ℹ️  appending docs: batch - 7   page - 20
+ℹ️  appending docs: batch - 8   page - 1
+ℹ️  appending docs: batch - 8   page - 2
+ℹ️  appending docs: batch - 8   page - 3
+ℹ️  appending docs: batch - 8   page - 4
+ℹ️  appending docs: batch - 8   page - 5
+ℹ️  appending docs: batch - 8   page - 6
+ℹ️  appending docs: batch - 8   page - 7
+ℹ️  appending docs: batch - 8   page - 8
+ℹ️  appending docs: batch - 8   page - 9
+ℹ️  appending docs: batch - 8   page - 10
+ℹ️  appending docs: batch - 8   page - 11
+ℹ️  appending docs: batch - 8   page - 12
+ℹ️  appending docs: batch - 8   page - 13
+ℹ️  appending docs: batch - 8   page - 14
+ℹ️  appending docs: batch - 8   page - 15
+ℹ️  appending docs: batch - 8   page - 16
+ℹ️  appending docs: batch - 8   page - 17
+ℹ️  appending docs: batch - 8   page - 18
+ℹ️  appending docs: batch - 8   page - 19
+ℹ️  appending docs: batch - 8   page - 20
+ℹ️  appending docs: batch - 9   page - 1
+ℹ️  appending docs: batch - 9   page - 2
+ℹ️  appending docs: batch - 9   page - 3
+ℹ️  appending docs: batch - 9   page - 4
+ℹ️  appending docs: batch - 9   page - 5
+ℹ️  appending docs: batch - 9   page - 6
+ℹ️  appending docs: batch - 9   page - 7
+ℹ️  appending docs: batch - 9   page - 8
+ℹ️  appending docs: batch - 9   page - 9
+ℹ️  appending docs: batch - 9   page - 10
+ℹ️  appending docs: batch - 9   page - 11
+ℹ️  appending docs: batch - 9   page - 12
+ℹ️  appending docs: batch - 9   page - 13
+ℹ️  appending docs: batch - 9   page - 14
+ℹ️  appending docs: batch - 9   page - 15
+ℹ️  appending docs: batch - 9   page - 16
+ℹ️  appending docs: batch - 9   page - 17
+ℹ️  appending docs: batch - 9   page - 18
+ℹ️  appending docs: batch - 9   page - 19
+ℹ️  appending docs: batch - 9   page - 20
+ℹ️  appending docs: batch - 10   page - 1
+ℹ️  appending docs: batch - 10   page - 2
+ℹ️  appending docs: batch - 10   page - 3
+ℹ️  appending docs: batch - 10   page - 4
+ℹ️  appending docs: batch - 10   page - 5
+ℹ️  appending docs: batch - 10   page - 6
+ℹ️  appending docs: batch - 10   page - 7
+ℹ️  appending docs: batch - 10   page - 8
+ℹ️  appending docs: batch - 10   page - 9
+ℹ️  appending docs: batch - 10   page - 10
+ℹ️  appending docs: batch - 10   page - 11
+ℹ️  appending docs: batch - 10   page - 12
+ℹ️  appending docs: batch - 10   page - 13
+ℹ️  appending docs: batch - 10   page - 14
+ℹ️  appending docs: batch - 10   page - 15
+ℹ️  appending docs: batch - 10   page - 16
+✅ TavilyExtract: Extracted 196 documents
+
+============================================================
+🚀 DOCUMENT CHUNKING PHASE
+============================================================
+
+✅ Text splitter: Created 1305 chunks from 196 documents
+
+============================================================
+🚀 Vector storage phase
+============================================================
+
+ℹ️  Vector store indexing: Split into 3 bathes of 500 documents each
+ℹ️  Processing batch 1 - (500 documents)
+ℹ️  Processing batch 2 - (500 documents)
+ℹ️  Processing batch 3 - (305 documents)
+✅ Vector store indexing: successfully added batch 3 (305 documents)
+✅ Vector store indexing: successfully added batch 2 (500 documents)
+✅ Vector store indexing: successfully added batch 1 (500 documents)
+✅ Vector store indexing: All batches processed successfully!
+
+============================================================
+🚀 PIPELINE COMPLETE
+============================================================
+
+✅ 🎉 Documentation ingestion pipeline finished successfully!
+ℹ️  📊 Summary:
+ℹ️     • URLs found: 196
+ℹ️     • Documents extracted: 196
+ℹ️     • Chunks created: 1305
