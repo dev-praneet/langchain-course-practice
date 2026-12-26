@@ -1,57 +1,67 @@
 from dotenv import load_dotenv
+from typing import Literal
 
-from langchain.messages import HumanMessage
-from langgraph.graph import StateGraph, MessagesState, END
+from langchain_core.messages import AIMessage, ToolMessage
+from langgraph.graph import StateGraph, MessagesState, END, START
 
-from chains import generate_chain, reflect_chain
+from chains import first_responder, revisor
+from tool_executor import execute_tools
+
 
 load_dotenv()
 
-GENERATE = "generate"
-REFLECT = "reflect"
+MAX_ITERATIONS = 2
 
-def generation_node(state: MessagesState):
+def draft_node(state: MessagesState):
+    """Draft the initial response"""
+    response = first_responder.invoke({"messages": state["messages"]})
     return {
-        "messages": [generate_chain.invoke({"messages": state["messages"]})]
+        "messages": [response]
     }
 
-def reflection_node(state: MessagesState):
-    res = reflect_chain.invoke({"messages": state["messages"]})
+def revise_node(state: MessagesState):
+    """Revise the answer based on the tool results"""
+    response = revisor.invoke({"messages": state["messages"]})
     return {
-        "messages": [HumanMessage(content=res.content)]
+        "messages": [response]
     }
 
-def should_continue(state: MessagesState):
-    if len(state["messages"]) > 6:
+def event_loop(state: MessagesState) -> Literal["execute_tools", "__end__"]:
+    """Determine whether to continue or end based on the iteration count"""
+    count_tool_visits = sum(
+        isinstance(item, ToolMessage) for item in state["messages"]
+    )
+    if count_tool_visits > MAX_ITERATIONS:
         return END
-    return REFLECT
+    return "execute_tools"
 
 builder = StateGraph(MessagesState)
-builder.add_node(GENERATE, generation_node)
-builder.set_entry_point(GENERATE)
-builder.add_node(REFLECT, reflection_node)
-builder.add_conditional_edges(GENERATE, should_continue)
-builder.add_edge(REFLECT, GENERATE)
+builder.add_node("draft", draft_node)
+builder.add_node("execute_tools", execute_tools)
+builder.add_node("revise", revise_node)
+builder.set_entry_point("draft")
+builder.add_edge("draft", "execute_tools")
+builder.add_edge("execute_tools", "revise")
+builder.add_conditional_edges("revise", event_loop)
+
 graph = builder.compile()
+
 graph.get_graph().draw_mermaid_png(output_file_path="flow.png")
 
 if __name__ == "__main__":
-    print("Hello LangGraph!")
+    res = graph.invoke(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "Write about AI-powered SOC / autonomous SOC problem domain, list startups that do that and raised capital."
+                }
+            ]
+        }
+    )
 
-    inputs = {
-        "messages": [
-            HumanMessage(
-                content="""
-                        Make this tweet better:
-                                    @LangChainAI
-            — newly Tool Calling feature is seriously underrated.
+    last_message = res["messages"][-1]
 
-            After a long wait, it's  here- making the implementation of agents across different models with function calling - super easy.
-
-            Made a video covering their newest blog post"""
-            )
-        ]
-    }
-
-    response = graph.invoke(inputs)
-    print(response)
+    if isinstance(last_message, AIMessage) and last_message.tool_calls:
+        print(last_message.tool_calls[0]["args"]["answer"])
+    print(res)
