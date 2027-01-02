@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import PromptTemplate
+
+from graph.graph import app
 
 
 load_dotenv()
@@ -10,4 +10,5 @@ def main():
     
 
 if __name__ == "__main__":
-    main()
+    res = app.invoke(input={"question": "Should a mid-sized e-commerce company with around 200 employees and 500,000 monthly active users migrate from a monolithic architecture to microservices"})
+    print(res["response"].response)

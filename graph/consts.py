@@ -1,0 +1,6 @@
+PLANNER = "planner"
+COMPREHENSIVE_AGENT = "comprehensive_agent"
+TECHNICAL_AGENT = "technical_agent"
+FINANCIAL_AGENT = "financial_agent"
+OPERATIONAL_AGENT = "operational_agent"
+REVIEWER = "reviewer"
